@@ -86,7 +86,7 @@ def spm_hrf(tr, oversampling=50, time_length=32., onset=0.):
     return _gamma_difference_hrf(tr, oversampling, time_length, onset)
 
 
-def glover_hrf(tr, oversampling=50, time_length=32., onset=0.):
+def glover_hrf(tr, oversampling=50, time_length=32.0, onset=0.0):
     """ Implementation of the Glover hrf model
 
     Parameters
@@ -108,9 +108,8 @@ def glover_hrf(tr, oversampling=50, time_length=32., onset=0.):
     hrf: array of shape(length / tr * oversampling, dtype=float)
          hrf sampling on the oversampled time grid
     """
-    return _gamma_difference_hrf(tr, oversampling, time_length, onset,
-                                delay=6, undershoot=12., dispersion=.9,
-                                u_dispersion=.9, ratio=.35)
+    """TODO: Implement this function"""
+    pass
 
 
 def spm_time_derivative(tr, oversampling=50, time_length=32., onset=0.):

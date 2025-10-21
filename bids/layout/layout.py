@@ -438,11 +438,8 @@ class BIDSLayout(Layout):
 
     def get_bvec(self, path, **kwargs):
         """Get bvec file for passed path."""
-        tmp = self._get_nearest_helper(path, 'bvec', suffix='dwi', **kwargs)[0]
-        if isinstance(tmp, list):
-            return tmp[0]
-        else:
-            return tmp
+        """TODO: Implement this function"""
+        pass
 
     def get_bval(self, path, **kwargs):
         """Get bval file for passed path."""

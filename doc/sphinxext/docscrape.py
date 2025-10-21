@@ -158,15 +158,8 @@ class NumpyDocString(collections.Mapping):
         return doc[i:len(doc)-j]
 
     def _read_to_next_section(self):
-        section = self._doc.read_to_next_empty_line()
-
-        while not self._is_at_section() and not self._doc.eof():
-            if not self._doc.peek(-1).strip():  # previous line was empty
-                section += ['']
-
-            section += self._doc.read_to_next_empty_line()
-
-        return section
+        """TODO: Implement this function"""
+        pass
 
     def _read_sections(self):
         while not self._doc.eof():

@@ -236,8 +236,8 @@ class BIDSRunVariableCollection(BIDSVariableCollection):
                     for v in self.variables.values()])
 
     def _all_dense(self):
-        return all([isinstance(v, DenseRunVariable)
-                    for v in self.variables.values()])
+        """TODO: Implement this function"""
+        pass
 
     def resample(self, sampling_rate=None, variables=None, force_dense=False,
                  in_place=False, kind='linear'):

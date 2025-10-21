@@ -27,9 +27,8 @@ def remove_duplicates(seq):
     Return unique elements from list while preserving order.
     From https://stackoverflow.com/a/480227/2589328
     """
-    seen = set()
-    seen_add = seen.add
-    return [x for x in seq if not (x in seen or seen_add(x))]
+    """TODO: Implement this function"""
+    pass
 
 
 def num_to_str(num):

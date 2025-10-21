@@ -11,7 +11,7 @@ from bids.utils import matches_entities
 
 
 @add_metaclass(ABCMeta)
-class BIDSVariable(object):
+class BIDSVariable():
     ''' Base representation of a column in a BIDS project. '''
 
     # Columns that define special properties (e.g., onset, duration). These
@@ -26,7 +26,7 @@ class BIDSVariable(object):
         self._index_entities()
 
     def clone(self, data=None, **kwargs):
-        ''' Clone (deep copy) the current column, optionally replacing its
+        """ Clone (deep copy) the current column, optionally replacing its
         data and/or any other attributes.
 
         Args:
@@ -37,22 +37,9 @@ class BIDSVariable(object):
                 values to set in the copy. E.g., passing `name='my_name'`
                 would set the `.name` attribute on the cloned instance to the
                 passed value.
-        '''
-        result = deepcopy(self)
-        if data is not None:
-            if data.shape != self.values.shape:
-                raise ValueError("Replacement data has shape %s; must have "
-                                 "same shape as existing data %s." %
-                                 (data.shape, self.values.shape))
-            result.values = pd.DataFrame(data)
-
-        if kwargs:
-            for k, v in kwargs.items():
-                setattr(result, k, v)
-
-        # Need to update name on Series as well
-        # result.values.name = kwargs.get('name', self.name)
-        return result
+        """
+        """TODO: Implement this function"""
+        pass
 
     def filter(self, filters=None, query=None, strict=False, inplace=False):
         ''' Returns a copy of the current Variable with only rows that match
