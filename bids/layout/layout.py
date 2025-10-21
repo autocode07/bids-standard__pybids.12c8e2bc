@@ -217,12 +217,6 @@ class BIDSLayout(Layout):
             # Propagate derivative entities into top-level dynamic getters
             deriv_entities = set(ent.name
                                  for ent in self.derivatives[pipeline_name].entities.values())
-            for deriv_ent in deriv_entities - local_entities:
-                local_entities.add(deriv_ent)
-                getter = 'get_' + inflect.engine().plural(deriv_ent)
-                if not hasattr(self, getter):
-                    func = partial(self.get, target=deriv_ent, return_type='id')
-                    setattr(self, getter, func)
 
     def to_df(self, **kwargs):
         """
